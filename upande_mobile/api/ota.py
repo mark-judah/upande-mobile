@@ -39,7 +39,10 @@ FETCH_TIMEOUT = 10
 # caching it would put an arbitrary upstream document into this site's redis.
 MAX_MANIFEST_BYTES = 512 * 1024
 
-RUNTIME_RE = re.compile(r"^\d+\.\d+$")
+# The kit writes "major.minor"; older builds carry a suffixed runtime such as
+# "1.0.0-kaitetfrappe16". Both are accepted. It becomes one URL path segment, so
+# no slash, and it must start with a digit (never "." or "..").
+RUNTIME_RE = re.compile(r"^\d+\.\d+(?:[.-][0-9A-Za-z._-]{1,60})?$")
 PLATFORMS = ("android", "ios")
 PAGES_BASE_RE = re.compile(r"^https://([A-Za-z0-9-]+)\.github\.io/([A-Za-z0-9._-]+)(/.*)?$")
 

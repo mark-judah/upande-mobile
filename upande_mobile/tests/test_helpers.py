@@ -166,6 +166,9 @@ class TestOtaManifest(unittest.TestCase):
 		for bad in ("../x", "abc", ""):
 			self.assertEqual(self.run_manifest(lambda url: (200, "{}"), runtime=bad).status_code, 204)
 		self.assertEqual(self.run_manifest(lambda url: (200, "{}"), platform="web").status_code, 204)
+		self.calls.clear()
+		self.run_manifest(lambda url: (200, "{}"), runtime="1.0.0-kaitetfrappe16")
+		self.assertEqual(self.calls, [f"{self.BASE}/android/1.0.0-kaitetfrappe16/manifest.json"])
 
 	def test_unknown_app_is_204(self):
 		before = len(self.calls)
